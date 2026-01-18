@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 3: Identificando o Mundo ao Redor – Artigos e Primeiros Objetos</title>
+    <style>
+        /* Estilos ORIGINAIS Preservados integralmente */
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        /* Estilo do Botão de Menu Principal solicitado */
+        .btn-menu {
+            display: inline-block;
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-menu:hover {
+            background-color: #34495e;
+            color: #fff;
+        }
+        .btn-menu-bottom {
+            margin-top: 30px;
+            margin-bottom: 10px;
+            display: block;
+            text-align: center;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1, h2, h3, h4 {
+            color: #2c3e50;
+        }
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            font-size: 2.2em;
+        }
+        h2 {
+            color: #3498db;
+            font-size: 1.8em;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #2980b9;
+            font-size: 1.5em;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #1abc9c;
+            font-size: 1.2em;
+        }
+        .theme-intro {
+            background-color: #eaf5ff;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .theme-intro p {
+            margin: 0;
+            font-size: 1.1em;
+        }
+        .table-responsive-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            vertical-align: middle;
+            font-size: 0.8em;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #e9ecef;
+        }
+        code, .ipa-symbol {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #eef1f3;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: #c0392b;
+            font-weight: bold;
+        }
+        .ipa-column code {
+             white-space: nowrap;
+        }
+        .ipa-phrase-block {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+        .ipa-phrase-block code {
+            padding: 3px 6px;
+        }
+        .character-portuguese-phonetics {
+            font-style: italic;
+            color: #555;
+            display: block;
+            font-size: 0.9em;
+        }
+        .table-responsive-wrapper .character-portuguese-phonetics {
+            display: inline;
+        }
+        /* Configuração do Áudio Interativo */
+        .audio-link {
+            text-decoration: none;
+            font-size: 1.1em;
+            color: #3498db;
+            transition: color 0.3s ease;
+            margin-left: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        .audio-link:hover {
+            color: #2980b9;
+        }
+        .example-word {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .nota-gramatical, .nota-dica {
+            background-color: #fef9e7;
+            border-left: 5px solid #f1c40f;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .nota-dica {
+            background-color: #e8f6f3;
+            border-left-color: #1abc9c;
+        }
+        .nota-gramatical h4, .nota-dica h4 {
+            margin-top: 0;
+            color: #c0392b;
+        }
+        .vocab-table .notes-column {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.85em;
+        }
+        .exercise-list {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .exercise-list li {
+            margin-bottom: 10px;
+        }
+        .fill-in-blank {
+            display: inline-block;
+            width: 60px;
+            border-bottom: 1px solid #333;
+            margin: 0 5px;
+            height: 1.2em;
+            text-align: center;
+        }
+        .secao-exercicios {
+            background-color: #fdf2e9;
+            border: 1px solid #e67e22;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+        .secao-exercicios h4 {
+            color: #d35400;
+        }
+        .contrast-box {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .contrast-box p {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .container { padding: 15px; }
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.5em; }
+            h3 { font-size: 1.3em; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- BOTÃO TOPO -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="btn-menu">🏠 Voltar ao Menu Principal</a>
+
+        <h1>Aula 3: Identificando o Mundo ao Redor – Artigos e Primeiros Objetos<br>(Identifying the World Around – Articles and First Objects) <button class="audio-link" onclick="play('Identifying the World Around – Articles and First Objects')">🔊</button></h1>
+
+        <div class="theme-intro">
+            <p>Nesta aula, vamos explorar o tema: <strong>Objetos do dia a dia em casa (sala, cozinha, escritório)</strong>! Aprenderemos a usar os artigos "a," "an," e "the" para falar sobre esses objetos, tornando nossa comunicação mais precisa.</p>
+        </div>
+
+        <h2>3.1. Um ou O? Artigos Indefinidos (A, An) e Definido (The)</h2>
+        <h4>O que são artigos e sua relevância?</h4>
+        <p>Artigos são palavras que vêm antes de substantivos (nomes de coisas, pessoas, lugares) para indicar se estamos falando de algo geral ou específico. Em português, usamos "um/uma" (indefinido) e "o/a" (definido). Em inglês, temos "a/an" (indefinido) e "the" (definido).</p>
+        <p>Usar os artigos corretamente é fundamental para soar natural e ser bem compreendido em inglês. Eles nos ajudam a especificar do que estamos falando.</p>
+        <p><strong>Exemplos rápidos:</strong></p>
+        <ul>
+            <li>I see <strong>a</strong> cat. <button class="audio-link" onclick="play('I see a cat')">🔊</button>
+                <span class="ipa-phrase-block"><code>/aɪ siː ə kæt/</code></span>
+                <span class="character-portuguese-phonetics">(AI SI â KÉT)</span>
+                <br><em>(Eu vejo <strong>um</strong> gato - qualquer gato)</em>
+            </li>
+            <li><strong>The</strong> cat is black. <button class="audio-link" onclick="play('The cat is black')">🔊</button>
+                <span class="ipa-phrase-block"><code>/ðə kæt ɪz blæk/</code></span>
+                <span class="character-portuguese-phonetics">(dhâ KÉT IZ BLÉK)</span>
+                <br><em>(<strong>O</strong> gato é preto - um gato específico, provavelmente o que acabamos de mencionar)</em>
+            </li>
+        </ul>
+
+        <h2>3.2. Quando usar "A" e "An": Regras e prática</h2>
+        <p>Os artigos indefinidos "a" e "an" são usados quando falamos de um substantivo singular contável pela primeira vez, ou quando não estamos nos referindo a um item específico. Eles significam "um" ou "uma".</p>
+
+        <h4>Regra Principal: Som Inicial da Palavra Seguinte</h4>
+        <ul>
+            <li>Usamos <span class="example-word">a</span> antes de palavras que começam com <strong>som de consoante</strong>.</li>
+            <li>Usamos <span class="example-word">an</span> antes de palavras que começam com <strong>som de vogal</strong>.</li>
+        </ul>
+        <p><strong>Importante:</strong> A regra se baseia no <em>som</em>, não necessariamente na letra escrita!</p>
+
+        <h3>Vocabulário do Capítulo: Objetos Comuns com "A" ou "An"</h3>
+        <p>Vamos ver alguns objetos comuns da casa e do escritório, e como usar "a" ou "an" com eles.</p>
+        <div class="table-responsive-wrapper">
+            <table class="vocab-table">
+                <thead>
+                    <tr>
+                        <th>Item (Português)</th>
+                        <th>Palavra em Inglês (com Artigo)</th>
+                        <th>Símbolos do IPA (Palavra)</th>
+                        <th>Como se Fala (PT-BR Palavra)</th>
+                        <th>Exemplo <br> <span style="font-size:0.8em; font-weight:normal;">(com Áudio 🔊, IPA e PT-BR da frase)</span></th>
+                        <th>Tradução (Exemplo/Frase)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sofá</td>
+                        <td><span class="example-word">a sofa</span> <button class="audio-link" onclick="play('a sofa')">🔊</button></td>
+                        <td class="ipa-column"><code>/ə ˈsoʊfə/</code></td>
+                        <td><span class="character-portuguese-phonetics">(â SOU-fâ)</span></td>
+                        <td>This is <span class="example-word">a sofa</span>. <button class="audio-link" onclick="play('This is a sofa')">🔊</button>
+                            <span class="ipa-phrase-block"><code>/ðɪs ɪz ə ˈsoʊfə/</code></span>
+                            <span class="character-portuguese-phonetics">(DHIS IZ â SOU-fâ)</span></td>
+                        <td>Isto é um sofá.</td>
+                    </tr>
+                    <tr>
+                        <td>Luminária</td>
+                        <td><span class="example-word">a lamp</span> <button class="audio-link" onclick="play('a lamp')">🔊</button></td>
+                        <td class="ipa-column"><code>/ə læmp/</code></td>
+                        <td><span class="character-portuguese-phonetics">(â LÉMP)</span></td>
+                        <td>I need <span class="example-word">a lamp</span> for my desk. <button class="audio-link" onclick="play('I need a lamp for my desk')">🔊</button>
+                            <span class="ipa-phrase-block"><code>/aɪ niːd ə læmp fɔːr maɪ dɛsk/</code></span>
+                            <span class="character-portuguese-phonetics">(AI NID â LÉMP fór mai DÉSK)</span></td>
+                        <td>Eu preciso de uma luminária para minha mesa.</td>
+                    </tr>
+                    <tr>
+                        <td>Poltrona</td>
+                        <td><span class="example-word">an armchair</span> <button class="audio-link" onclick="play('an armchair')">🔊</button></td>
+                        <td class="ipa-column"><code>/ən ˈɑːrmtʃer/</code></td>
+                        <td><span class="character-portuguese-phonetics">(ân ARM-tchér)</span></td>
+                        <td>There is <span class="example-word">an armchair</span> in the corner. <button class="audio-link" onclick="play('There is an armchair in the corner')">🔊</button>
+                            <span class="ipa-phrase-block"><code>/ðɛər ɪz ən ˈɑːrmtʃer ɪn ðə ˈkɔːrnər/</code></span>
+                            <span class="character-portuguese-phonetics">(DHÉR IZ ân ARM-tchér in dhâ CÓR-nâr)</span></td>
+                        <td>Há uma poltrona no canto.</td>
+                    </tr>
+                     <tr>
+                        <td>Maçã</td>
+                        <td><span class="example-word">an apple</span> <button class="audio-link" onclick="play('an apple')">🔊</button></td>
+                        <td class="ipa-column"><code>/ən ˈæpəl/</code></td>
+                        <td><span class="character-portuguese-phonetics">(ân É-pôl)</span></td>
+                        <td>I want <span class="example-word">an apple</span>. <button class="audio-link" onclick="play('I want an apple')">🔊</button>
+                            <span class="ipa-phrase-block"><code>/aɪ wɑːnt ən ˈæpəl/</code></span>
+                            <span class="character-portuguese-phonetics">(AI UÓNT ân É-pôl)</span></td>
+                        <td>Eu quero uma maçã.</td>
+                    </tr>
+                    <tr>
+                        <td>Xícara</td>
+                        <td><span class="example-word">a cup</span> <button class="audio-link" onclick="play('a cup')">🔊</button></td>
+                        <td class="ipa-column"><code>/ə kʌp/</code></td>
+                        <td><span class="character-portuguese-phonetics">(â CÂP)</span></td>
+                        <td>She has <span class="example-word">a cup</span> of tea. <button class="audio-link" onclick="play('She has a cup of tea')">🔊</button>
+                            <span class="ipa-phrase-block"><code>/ʃiː hæz ə kʌp əv tiː/</code></span>
+                            <span class="character-portuguese-phonetics">(XI RÉZ â CÂP âv TI)</span></td>
+                        <td>Ela tem uma xícara de chá.</td>
+                    </tr>
+                    <tr>
+                        <td>Ovo</td>
+                        <td><span class="example-word">an egg</span> <button class="audio-link" onclick="play('an egg')">🔊</button></td>
+                        <td class="ipa-column"><code>/ən ɛɡ/</code></td>
+                        <td><span class="character-portuguese-phonetics">(ân ÉG)</span></td>
+                        <td>He eats <span class="example-word">an egg</span> for breakfast. <button class="audio-link" onclick="play('He eats an egg for breakfast')">🔊</button>
+                            <span class="ipa-phrase-block"><code>/hiː iːts ən ɛɡ fɔːr ˈbrɛkfəst/</code></span>
+                            <span class="character-portuguese-phonetics">(RI ITS ân ÉG fór BRÉK-fâst)</span></td>
+                        <td>Ele come um ovo no café da manhã.</td>
+                    </tr>
+                    <tr>
+                        <td>Caneta</td>
+                        <td><span class="example-word">a pen</span> <button class="audio-link" onclick="play('a pen')">🔊</button></td>
+                        <td class="ipa-column"><code>/ə pɛn/</code></td>
+                        <td><span class="character-portuguese-phonetics">(â PÉN)</span></td>
+                        <td>Do you have <span class="example-word">a pen</span>? <button class="audio-link" onclick="play('Do you have a pen?')">🔊</button>
+                            <span class="ipa-phrase-block"><code>/duː juː hæv ə pɛn/</code></span>
+                            <span class="character-portuguese-phonetics">(DU IU RÉV â PÉN)</span></td>
+                        <td>Você tem uma caneta?</td>
+                    </tr>
+                    <tr>
+                        <td>Computador</td>
+                        <td><span class="example-word">a computer</span> <button class="audio-link" onclick="play('a computer')">🔊</button></td>
+                        <td class="ipa-column"><code>/ə kəmˈpjuːtər/</code></td>
+                        <td><span class="character-portuguese-phonetics">(â kâm-PIU-târ)</span></td>
+                        <td>I use <span class="example-word">a computer</span> for work. <button class="audio-link" onclick="play('I use a computer for work')">🔊</button>
+                            <span class="ipa-phrase-block"><code>/aɪ juːz ə kəmˈpjuːtər fɔːr wɜːrk/</code></span>
+                            <span class="character-portuguese-phonetics">(AI IUZ â kâm-PIU-târ fór UÂRK)</span></td>
+                        <td>Eu uso um computador para o trabalho.</td>
+                    </tr>
+                     <tr>
+                        <td>Borracha</td>
+                        <td><span class="example-word">an eraser</span> <button class="audio-link" onclick="play('an eraser')">🔊</button></td>
+                        <td class="ipa-column"><code>/ən ɪˈreɪsər/</code></td>
+                        <td><span class="character-portuguese-phonetics">(ân i-REI-sâr)</span></td>
+                        <td>I need <span class="example-word">an eraser</span>. <button class="audio-link" onclick="play('I need an eraser')">🔊</button>
+                            <span class="ipa-phrase-block"><code>/aɪ niːd ən ɪˈreɪsər/</code></span>
+                            <span class="character-portuguese-phonetics">(AI NID ân i-REI-sâr)</span></td>
+                        <td>Eu preciso de uma borracha.</td>
+                    </tr>
+                    <tr>
+                        <td>Escritório</td>
+                        <td><span class="example-word">an office</span> <button class="audio-link" onclick="play('an office')">🔊</button></td>
+                        <td class="ipa-column"><code>/ən ˈɔːfɪs/</code></td>
+                        <td><span class="character-portuguese-phonetics">(ân Ó-fis)</span></td>
+                        <td>He works in <span class="example-word">an office</span>. <button class="audio-link" onclick="play('He works in an office')">🔊</button>
+                            <span class="ipa-phrase-block"><code>/hiː wɜːrks ɪn ən ˈɔːfɪs/</code></span>
+                            <span class="character-portuguese-phonetics">(RI UÂRKS in ân Ó-fis)</span></td>
+                        <td>Ele trabalha em um escritório.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="nota-gramatical">
+            <h4>Nota Gramatical: Exceções e Casos Especiais com "A" e "An"</h4>
+            <p>Lembre-se, a regra é sobre o <strong>som</strong> inicial!</p>
+            <ul>
+                <li><strong>"H" mudo:</strong> Palavras como <span class="example-word">hour</span> (hora) começam com som de vogal, então usamos "an": <span class="example-word">an hour</span> <button class="audio-link" onclick="play('an hour')">🔊</button> <span class="ipa-phrase-block"><code>/ən ˈaʊər/</code></span> <span class="character-portuguese-phonetics">(ân AU-âr)</span>. Mas <span class="example-word">house</span> (casa) tem "h" com som, então: <span class="example-word">a house</span> <button class="audio-link" onclick="play('a house')">🔊</button> <span class="ipa-phrase-block"><code>/ə haʊs/</code></span> <span class="character-portuguese-phonetics">(â RAUS)</span>.</li>
+                <li><strong>"U" com som de "you":</strong> Palavras como <span class="example-word">university</span> ou <span class="example-word">uniform</span> começam com um som de consoante /j/. Então, usamos "a": <span class="example-word">a university</span> <button class="audio-link" onclick="play('a university')">🔊</button> <span class="ipa-phrase-block"><code>/ə ˌjuːnɪˈvɜːrsəti/</code></span> <span class="character-portuguese-phonetics">(â iu-ni-VÂR-sâ-ti)</span>. Mas <span class="example-word">umbrella</span> começa com som de vogal /ʌ/, então: <span class="example-word">an umbrella</span> <button class="audio-link" onclick="play('an umbrella')">🔊</button> <span class="ipa-phrase-block"><code>/ən ʌmˈbrɛlə/</code></span> <span class="character-portuguese-phonetics">(ân âm-BRÉ-lâ)</span>.</li>
+                <li><strong>"O" com som de "w":</strong> Palavras como <span class="example-word">one-way street</span> começam com som de /w/. Usamos "a": <span class="example-word">a one-way street</span> <button class="audio-link" onclick="play('a one-way street')">🔊</button> <span class="ipa-phrase-block"><code>/ə ˈwʌnˌweɪ striːt/</code></span> <span class="character-portuguese-phonetics">(â UÂN-uei STRIT)</span>.</li>
+            </ul>
+        </div>
+
+        <h2>3.3. Especificando com "The": Quando o objeto é conhecido</h2>
+        <p>O artigo definido <span class="example-word">the</span> é usado para se referir a substantivos específicos. "The" pode ser usado com substantivos no singular e no plural.</p>
+        <p><strong>Quando usar "The":</strong></p>
+        <ul>
+            <li>Quando o ouvinte já sabe do que você fala: "I bought <strong>a</strong> car. <button class="audio-link" onclick="play('I bought a car')">🔊</button> <strong>The</strong> car is blue." <button class="audio-link" onclick="play('The car is blue')">🔊</button></li>
+            <li>Quando há apenas um exemplar no contexto: "Please, open <strong>the</strong> door." <button class="audio-link" onclick="play('Please, open the door')">🔊</button></li>
+            <li>Com coisas únicas: <strong>the</strong> sun <button class="audio-link" onclick="play('the sun')">🔊</button>, <strong>the</strong> moon <button class="audio-link" onclick="play('the moon')">🔊</button>, <strong>the</strong> internet <button class="audio-link" onclick="play('the internet')">🔊</button>.</li>
+            <li>Com superlativos: <strong>the</strong> best student, <strong>the</strong> tallest building.</li>
+        </ul>
+
+        <h3>Frases com "The" e Objetos da Casa/Escritório</h3>
+        <div class="table-responsive-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Frase em Inglês</th>
+                        <th>Transcrição IPA</th>
+                        <th>Tradução</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>The</strong> computer on my desk is new. <button class="audio-link" onclick="play('The computer on my desk is new')">🔊</button></td>
+                        <td><code class="ipa-column">/ðə kəmˈpjuːtər ɒn maɪ dɛsk ɪz njuː/</code><span class="character-portuguese-phonetics">(dhâ kâm-PIU-târ ón mai DÉSK iz NIU)</span></td>
+                        <td>O computador na minha mesa é novo.</td>
+                    </tr>
+                    <tr>
+                        <td>Where is <strong>the</strong> remote control? <button class="audio-link" onclick="play('Where is the remote control')">🔊</button></td>
+                        <td><code class="ipa-column">/wɛər ɪz ðə rɪˈmoʊt kənˈtroʊl/</code><span class="character-portuguese-phonetics">(UÉR iz dhâ ri-MOUT cân-TROUL)</span></td>
+                        <td>Onde está o controle remoto?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>The</strong> lamp in <strong>the</strong> living room is bright. <button class="audio-link" onclick="play('The lamp in the living room is bright')">🔊</button></td>
+                        <td><code class="ipa-column">/ðə læmp ɪn ðə ˈlɪvɪŋ ruːm ɪz braɪt/</code><span class="character-portuguese-phonetics">(dhâ LÉMP in dhâ LI-vin RUM iz BRAIT)</span></td>
+                        <td>A luminária na sala de estar é forte.</td>
+                    </tr>
+                    <tr>
+                        <td>Can you pass me <strong>the</strong> salt, please? <button class="audio-link" onclick="play('Can you pass me the salt please')">🔊</button></td>
+                        <td><code class="ipa-column">/kæn juː pæs miː ðə sɔːlt pliːz/</code><span class="character-portuguese-phonetics">(KÉN iu PÉS mi dhâ SÓLT PLIZ)</span></td>
+                        <td>Você pode me passar o sal, por favor?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>The</strong> coffee in this cup is hot. <button class="audio-link" onclick="play('The coffee in this cup is hot')">🔊</button></td>
+                        <td><code class="ipa-column">/ðə ˈkɔːfi ɪn ðɪs kʌp ɪz hɒt/</code><span class="character-portuguese-phonetics">(dhâ CÓ-fi in DHIS CÂP iz RÓT)</span></td>
+                        <td>O café nesta xícara está quente.</td>
+                    </tr>
+                    <tr>
+                        <td>I put <strong>the</strong> keys on <strong>the</strong> kitchen counter. <button class="audio-link" onclick="play('I put the keys on the kitchen counter')">🔊</button></td>
+                        <td><code class="ipa-column">/aɪ pʊt ðə kiːz ɒn ðə ˈkɪtʃɪn ˈkaʊntər/</code><span class="character-portuguese-phonetics">(AI PUT dhâ KIZ ón dhâ KI-tchân CAUN-târ)</span></td>
+                        <td>Eu coloquei as chaves no balcão da cozinha.</td>
+                    </tr>
+                     <tr>
+                        <td><strong>The</strong> report is on <strong>the</strong> manager's desk. <button class="audio-link" onclick="play('The report is on the managers desk')">🔊</button></td>
+                        <td><code class="ipa-column">/ðə rɪˈpɔːrt ɪz ɒn ðə ˈmænɪdʒərz dɛsk/</code><span class="character-portuguese-phonetics">(dhâ ri-PÓRT iz ón dhâ MÉ-nâ-djârz DÉSK)</span></td>
+                        <td>O relatório está na mesa do gerente.</td>
+                    </tr>
+                    <tr>
+                        <td>Close <strong>the</strong> window, it's cold. <button class="audio-link" onclick="play('Close the window its cold')">🔊</button></td>
+                        <td><code class="ipa-column">/kloʊz ðə ˈwɪndoʊ ɪts koʊld/</code><span class="character-portuguese-phonetics">(CLOUZ dhâ UIN-dou its COULD)</span></td>
+                        <td>Feche a janela, está frio.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>The</strong> chairs in <strong>the</strong> dining room are comfortable. <button class="audio-link" onclick="play('The chairs in the dining room are comfortable')">🔊</button></td>
+                        <td><code class="ipa-column">/ðə tʃɛrz ɪn ðə ˈdaɪnɪŋ ruːm ɑːr ˈkʌmfərtəbəl/</code><span class="character-portuguese-phonetics">(dhâ TCHÉRS in dhâ DAI-nin RUM ar CÂM-fâr-tâ-bôl)</span></td>
+                        <td>As cadeiras na sala de jantar são confortáveis.</td>
+                    </tr>
+                     <tr>
+                        <td>What time is <strong>the</strong> meeting? <button class="audio-link" onclick="play('What time is the meeting')">🔊</button></td>
+                        <td><code class="ipa-column">/wɒt taɪm ɪz ðə ˈmiːtɪŋ/</code><span class="character-portuguese-phonetics">(UÓT TAIM iz dhâ MI-tin)</span></td>
+                        <td>Que horas é a reunião?</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Exercício de Contraste: "A/An" vs. "The"</h4>
+        <div class="contrast-box">
+            <p>1. I saw <strong>a</strong> dog in the park. <button class="audio-link" onclick="play('I saw a dog in the park')">🔊</button>
+                <span class="ipa-phrase-block"><code>/aɪ sɔː ə dɒɡ ɪn ðə pɑːrk/</code></span>
+                <span class="character-portuguese-phonetics">(AI SÓ â DÓG in dhâ PARK)</span>
+                <br><em>(Eu vi <strong>um</strong> cachorro no parque - um qualquer)</em>
+            </p>
+            <p><strong>The</strong> dog was playing with a ball. <button class="audio-link" onclick="play('The dog was playing with a ball')">🔊</button>
+                <span class="ipa-phrase-block"><code>/ðə dɒɡ wəz ˈpleɪɪŋ wɪð ə bɔːl/</code></span>
+                <span class="character-portuguese-phonetics">(dhâ DÓG uâz PLEI-in uith â BÓL)</span>
+                <br><em>(<strong>O</strong> cachorro - o que eu acabei de mencionar)</em>
+            </p>
+            <hr>
+            <p>2. She wants to buy <strong>a</strong> new phone. <button class="audio-link" onclick="play('She wants to buy a new phone')">🔊</button>
+                <span class="ipa-phrase-block"><code>/ʃiː wɒnts tuː baɪ ə njuː foʊn/</code></span>
+                <span class="character-portuguese-phonetics">(XI UÓNTS tu BAI â NIU FOUN)</span>
+                <br><em>(Ela quer comprar <strong>um</strong> telefone novo)</em>
+            </p>
+            <p><strong>The</strong> phone she wants is very expensive. <button class="audio-link" onclick="play('The phone she wants is very expensive')">🔊</button>
+                <span class="ipa-phrase-block"><code>/ðə foʊn ʃiː wɒnts ɪz ˈvɛri ɪkˈspɛnsɪv/</code></span>
+                <span class="character-portuguese-phonetics">(dhâ FOUN xi UÓNTS iz VÉ-ri ik-SPÉN-siv)</span>
+                <br><em>(<strong>O</strong> telefone que ela quer - um específico)</em>
+            </p>
+        </div>
+
+        <h2>3.4. Prática: Descrevendo objetos em um cômodo</h2>
+        <p>
+            "This is my living room. There is <strong>a</strong> large sofa and <strong>an</strong> old armchair. <strong>The</strong> sofa is very comfortable. On <strong>a</strong> small table next to <strong>the</strong> sofa, there is <strong>a</strong> lamp. <strong>The</strong> lamp gives <strong>a</strong> warm light. I also have <strong>a</strong> television. <strong>The</strong> television is on <strong>a</strong> wooden stand. There are some books on <strong>a</strong> shelf. One of <strong>the</strong> books is about history." <button class="audio-link" onclick="play('This is my living room. There is a large sofa and an old armchair. The sofa is very comfortable. On a small table next to the sofa, there is a lamp. The lamp gives a warm light. I also have a television. The television is on a wooden stand. There are some books on a shelf. One of the books is about history.')">🔊</button>
+        </p>
+
+        <h3>Como Continuar Aprendendo?</h3>
+        <div class="nota-gramatical" style="border-left-color: #27ae60; background-color: #e6f7ef;">
+            <h4 style="color:#27ae60;">Dicas para Dominar os Artigos:</h4>
+            <ul class="exercise-list" style="list-style-type: '📌 '; padding-left: 30px;">
+                <li><strong>Observe em Contexto:</strong> Preste atenção em músicas e filmes.</li>
+                <li><strong>Pratique Descrevendo:</strong> Descreva seu quarto usando "a," "an," e "the".</li>
+                <li><strong>Crie Frases:</strong> Pegue uma lista de substantivos e crie frases.</li>
+                <li><strong>Pense na Especificidade:</strong> Pergunte-se se o item é geral ou específico.</li>
+            </ul>
+        </div>
+
+        <h3>Exercícios Práticos</h3>
+        <div class="secao-exercicios">
+            <h4>Parte 1: Prática Oral e Escrita</h4>
+            <ol class="exercise-list">
+                <li>Escolha 5 objetos da sua casa. Escreva uma frase usando "a/an". Ex: "I have a blue pen." <button class="audio-link" onclick="play('I have a blue pen')">🔊</button></li>
+                <li>Escreva uma segunda frase para cada um usando "the". Ex: "The blue pen is on my desk." <button class="audio-link" onclick="play('The blue pen is on my desk')">🔊</button></li>
+                <li>Descreva sua cozinha em voz alta.</li>
+                <li>Leia o texto da seção 3.4 em voz alta.</li>
+                <li>Encontre exemplos de "an hour" e "a university" na internet.</li>
+            </ol>
+
+            <h4>Parte 2: Complete as Frases</h4>
+            <ol class="exercise-list">
+                <li>I have <span class="fill-in-blank"></span> new computer. <span class="fill-in-blank"></span> computer is very fast. <button class="audio-link" onclick="play('I have a new computer. The computer is very fast.')">🔊</button></li>
+                <li>She is eating <span class="fill-in-blank"></span> apple. <button class="audio-link" onclick="play('She is eating an apple')">🔊</button></li>
+                <li>Can you see <span class="fill-in-blank"></span> moon tonight? <button class="audio-link" onclick="play('Can you see the moon tonight?')">🔊</button></li>
+                <li>He is <span class="fill-in-blank"></span> honest man. <button class="audio-link" onclick="play('He is an honest man')">🔊</button></li>
+                <li>My father is <span class="fill-in-blank"></span> doctor. <button class="audio-link" onclick="play('My father is a doctor')">🔊</button></li>
+                <li>We live in <span class="fill-in-blank"></span> small house. <span class="fill-in-blank"></span> house has <span class="fill-in-blank"></span> beautiful garden. <button class="audio-link" onclick="play('We live in a small house. The house has a beautiful garden.')">🔊</button></li>
+                <li>What is <span class="fill-in-blank"></span> name of your street? <button class="audio-link" onclick="play('What is the name of your street?')">🔊</button></li>
+                <li>I need to buy <span class="fill-in-blank"></span> umbrella. <button class="audio-link" onclick="play('I need to buy an umbrella')">🔊</button></li>
+                <li>This is <span class="fill-in-blank"></span> best coffee I've ever had! <button class="audio-link" onclick="play('This is the best coffee I have ever had')">🔊</button></li>
+                <li>Is there <span class="fill-in-blank"></span> post office near here? <button class="audio-link" onclick="play('Is there a post office near here?')">🔊</button></li>
+                <li>She studies at <span class="fill-in-blank"></span> university in London. <button class="audio-link" onclick="play('She studies at a university in London')">🔊</button></li>
+                <li>It takes about <span class="fill-in-blank"></span> hour to get there. <button class="audio-link" onclick="play('It takes about an hour to get there')">🔊</button></li>
+            </ol>
+            <p><em>Respostas: 1. a, The; 2. an; 3. the; 4. an; 5. a; 6. a, The, a; 7. the; 8. an; 9. the; 10. a; 11. a; 12. an</em></p>
+        </div>
+
+        <h3>Conclusão</h3>
+        <p>Excelente trabalho ao concluir esta aula sobre artigos! Dominar "a," "an," e "the" é um passo crucial para falar inglês de forma mais clara e natural.</p>
+
+        <!-- BOTÃO FINAL -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="btn-menu btn-menu-bottom">🏠 Voltar ao Menu Principal</a>
+    </div>
+
+    <script>
+        let voices = [];
+        let selectedVoice = null;
+
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+            selectedVoice = voices.find(v => v.name.includes('Google US English')) ||
+                            voices.find(v => v.name.includes('Siri')) ||
+                            voices.find(v => v.lang === 'en-US') ||
+                            voices.find(v => v.lang.startsWith('en')) ||
+                            voices[0];
+        }
+
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+
+        function play(text) {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.voice = selectedVoice;
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
